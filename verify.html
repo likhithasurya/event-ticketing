@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Ticket - Event Ticketing System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+<header>
+            <img src="logo.jpeg" alt="TicketEase Logo" class="logo">
+            <h1>Ticket Verification</h1>
+            <p>Enter ticket ID to verify registration.</p>
+        </header>
+
+        <form id="verify-form">
+            <label for="verify-id">Ticket ID:</label>
+            <input type="text" id="verify-id" required placeholder="e.g., TKT-1234567890-ABC123">
+            <button type="submit">Verify Ticket</button>
+        </form>
+        <div id="verify-message"></div>
+
+        <div class="buttons">
+            <a href="index.html"><button>New Registration</button></a>
+        </div>
+    </div>
+
+    <script>
+        let tickets = JSON.parse(localStorage.getItem('tickets')) || [];
+
+        function showMessage(elementId, message, type) {
+            const msgEl = document.getElementById(elementId);
+            msgEl.textContent = message;
+            msgEl.className = type;
+        }
+
+        document.getElementById('verify-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const verifyId = document.getElementById('verify-id').value.trim();
+            
+            if (!verifyId) {
+                showMessage('verify-message', 'Please enter ticket ID.', 'error');
+                return;
+            }
+            
+            const ticket = tickets.find(t => t.id === verifyId);
+            
+            if (ticket) {
+                showMessage('verify-message', `✅ Valid! Name: ${ticket.name}, Event: ${ticket.event}`, 'success');
+            } else {
+                showMessage('verify-message', '❌ Invalid ticket ID.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

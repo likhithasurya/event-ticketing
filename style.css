@@ -1,0 +1,274 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #800020 0%, #4a0a0a 100%);
+    min-height: 100vh;
+    color: #000;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 40px;
+    animation: fadeInDown 1s ease-out;
+}
+
+header .logo {
+    width: 120px;
+    height: auto;
+    margin: 0 auto 20px;
+    display: block;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5));
+    border-radius: 16px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+
+header p {
+    font-size: 1.2em;
+    font-weight: 300;
+    opacity: 0.95;
+}
+
+.form-container, .ticket {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    margin-bottom: 20px;
+    animation: fadeInUp 0.8s ease-out;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+h2 {
+    color: #800020;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.8em;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+label {
+    font-weight: 500;
+    color: #000;
+    font-size: 1.1em;
+}
+
+input, select {
+    padding: 15px 20px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+    background: rgba(255,255,255,0.9);
+    color: #000;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #800020;
+    box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.1);
+    transform: translateY(-2px);
+}
+
+button {
+    background: linear-gradient(135deg, #800020 0%, #a52a2a 100%);
+    color: white;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(128, 0, 32, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(128, 0, 32, 0.6);
+    background: linear-gradient(135deg, #990033 0%, #b30033 100%);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+.ticket {
+    background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+    color: white;
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.ticket::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255,255,255,0.15) 10px,
+        rgba(255,255,255,0.15) 20px
+    );
+    animation: ticketShine 3s infinite;
+}
+
+.ticket.verified {
+    background: linear-gradient(135deg, #228B22 0%, #32CD32 100%);
+    border: 3px solid #006400;
+}
+
+.ticket h3 {
+    font-size: 2.2em;
+    margin-bottom: 25px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.ticket p {
+    font-size: 1.3em;
+    margin: 15px 0;
+    font-weight: 500;
+    color: #fff;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.buttons a {
+    text-decoration: none;
+}
+
+.buttons button {
+    flex: 1;
+    min-width: 180px;
+    max-width: 220px;
+}
+
+#register-message, #verify-message {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 1.1em;
+}
+
+.success {
+    background: linear-gradient(135deg, #d4edda, #90EE90);
+    color: #006400;
+    border: 2px solid #90EE90;
+    box-shadow: 0 4px 15px rgba(0, 100, 0, 0.3);
+    animation: pulse 2s infinite;
+}
+
+.error {
+    background: linear-gradient(135deg, #f8d7da, #FFB6C1);
+    color: #8B0000;
+    border: 2px solid #FF69B4;
+    box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ticketShine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+@media print {
+    body { background: white !important; color: #000 !important; }
+    .ticket { box-shadow: none; position: relative; }
+    .ticket::before { display: none; }
+    button, .buttons { display: none; }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 2.2em;
+    }
+    
+    .form-container, .ticket {
+        padding: 25px;
+    }
+    
+    .buttons {
+        flex-direction: column;
+    }
+    
+    button {
+        padding: 14px 24px;
+    }
+}

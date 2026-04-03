@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful - Event Ticket</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+<header>
+            <img src="logo.jpeg" alt="TicketEase Logo" class="logo">
+            <h1>🎉 Ticket Generated!</h1>
+            <p>Your ticket has been generated and verified.</p>
+        </header>
+
+        <div class="ticket verified">
+            <h3>✅ Ticket Verified - Ready for Event Entry</h3>
+            <p><strong>Ticket ID:</strong> <span id="ticket-id"></span></p>
+            <p><strong>Name:</strong> <span id="ticket-name"></span></p>
+            <p><strong>Email:</strong> <span id="ticket-email"></span></p>
+            <p><strong>Event:</strong> <span id="ticket-event"></span></p>
+            <p><strong>Date Issued:</strong> <span id="ticket-date"></span></p>
+        </div>
+
+        <div class="buttons">
+            <a href="verify.html"><button>Verify Another Ticket</button></a>
+            <a href="index.html"><button>New Registration</button></a>
+        </div>
+    </div>
+
+    <script>
+        let tickets = JSON.parse(localStorage.getItem('tickets')) || [];
+
+        function getQueryParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        function displayTicket(ticketId) {
+            const ticket = tickets.find(t => t.id === ticketId);
+            if (ticket) {
+                document.getElementById('ticket-id').textContent = ticket.id;
+                document.getElementById('ticket-name').textContent = ticket.name;
+                document.getElementById('ticket-email').textContent = ticket.email;
+                document.getElementById('ticket-event').textContent = ticket.event;
+                document.getElementById('ticket-date').textContent = ticket.date;
+            } else {
+                document.querySelector('.ticket').innerHTML = '<p>Ticket not found.</p>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const ticketId = getQueryParam('ticketId');
+            if (ticketId) {
+                displayTicket(decodeURIComponent(ticketId));
+            } else {
+                document.querySelector('.ticket').innerHTML = '<p>No ticket ID provided.</p>';
+            }
+        });
+    </script>
+</body>
+</html>

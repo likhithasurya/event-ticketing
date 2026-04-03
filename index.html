@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Ticketing System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+<header>
+            <img src="logo.jpeg" alt="TicketEase Logo" class="logo">
+            <h1>TicketEase</h1>
+            <p>Register for events and get your digital ticket!</p>
+        </header>
+
+        <div class="form-container">
+            <h2>Register for Event</h2>
+            <form id="register-form">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+
+                <label for="event">Select Event:</label>
+                <select id="event" required>
+                    <option value="">Choose an event</option>
+                    <option value="Tech Conference 2024">Tech Conference 2024</option>
+                    <option value="Music Festival">Music Festival</option>
+                    <option value="Art Workshop">Art Workshop</option>
+                    <option value="Sports Day">Sports Day</option>
+                </select>
+
+                <button type="submit">Register & Get Ticket</button>
+            </form>
+            <div id="register-message"></div>
+            <p><a href="verify.html">Already have ticket? Verify here</a></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
